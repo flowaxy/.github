@@ -1,0 +1,34 @@
+name: Запит до іншої зони
+description: Потрібна зміна в чужому модулі чи контракті (AI-SESSIONS.md, розділ 3)
+labels: [needs-decision]
+body:
+  - type: input
+    id: from
+    attributes:
+      label: Від якої зони
+      placeholder: mobile
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Навіщо
+      description: Яку задачу це блокує.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Що саме потрібно
+      description: Ендпоінт / поле / хук / подія / скрипт — з прикладом запиту й відповіді.
+    validations:
+      required: true
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: Терміновість
+      options:
+        - Блокує роботу
+        - Бажано
+    validations:
+      required: true

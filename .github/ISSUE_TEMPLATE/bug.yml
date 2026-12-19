@@ -1,0 +1,36 @@
+name: Помилка
+description: Щось працює не так, як має
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Що сталося
+      description: Коротко — що ви робили і що отримали замість очікуваного.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Як відтворити
+      placeholder: |
+        1. Відкрити …
+        2. Натиснути …
+        3. Побачити …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Як має бути
+  - type: input
+    id: version
+    attributes:
+      label: Версія / середовище
+      placeholder: "plugin-billing 1.4.2 · ядро 1.0.0 · prod / тестовий сервер / локально"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Логи, скриншоти
+      description: Без паролів, токенів і персональних даних клієнтів.
+      render: text

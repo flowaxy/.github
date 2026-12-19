@@ -1,0 +1,6 @@
+{
+  "name": "Flowaxy: CI модуля",
+  "description": "Перевірка плагіна, теми чи аддона Flowaxy в робочому дереві платформи: npm ci, check, тести, svelte-check.",
+  "iconName": "octicon check-circle",
+  "categories": ["TypeScript", "Continuous integration"]
+}

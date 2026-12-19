@@ -1,0 +1,25 @@
+name: Нова можливість
+description: Ідея або доопрацювання модуля
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Яку задачу це вирішує
+      description: Для кого і навіщо — не «як зробити», а «що потрібно».
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Пропозиція
+  - type: dropdown
+    id: contract
+    attributes:
+      label: Чи зачіпає це контракти між модулями (API, хуки, події, OAuth)?
+      options:
+        - Ні
+        - Так — потрібне рішення власника
+        - Не знаю
+    validations:
+      required: true

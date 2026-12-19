@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Вразливість
+    url: https://github.com/flowaxy/.github/blob/main/SECURITY.md
+    about: Не створюйте issue про вразливості — див. політику безпеки.
+  - name: Сайт Flowaxy
+    url: https://flowaxy.com
+    about: Питання клієнтів і підтримка.

@@ -1,0 +1,63 @@
+# Спільний CI модулів Flowaxy (reusable). Збирає робоче дерево як локально: platform + цей модуль у своїй папці,
+# потім npm ci і перевірки. Залежності модуля з інших приватних репозиторіїв клонує repos:sync платформи.
+#
+# Потрібен секрет організації FLOWAXY_REPOS_TOKEN — fine-grained токен або токен GitHub App з правом
+# Contents: read на репозиторії flowaxy (REPOS.md, R12). Без нього приватний platform не склонується.
+name: module-ci
+
+on:
+  workflow_call:
+    inputs:
+      path:
+        description: Папка модуля в робочому дереві (repos.json → path), напр. platform/plugins/billing
+        required: true
+        type: string
+      platform-ref:
+        description: Гілка або тег platform
+        required: false
+        type: string
+        default: main
+    secrets:
+      FLOWAXY_REPOS_TOKEN:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: platform
+        uses: actions/checkout@v4
+        with:
+          repository: flowaxy/platform
+          ref: ${{ inputs.platform-ref }}
+          token: ${{ secrets.FLOWAXY_REPOS_TOKEN }}
+
+      - name: модуль → ${{ inputs.path }}
+        uses: actions/checkout@v4
+        with:
+          path: ${{ inputs.path }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: залежності модуля (requires) з інших репозиторіїв
+        if: ${{ hashFiles('devkit/scripts/repos.mts') != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.FLOWAXY_REPOS_TOKEN }}
+        run: npm run repos:sync -- --requires-of "${{ inputs.path }}"
+
+      - run: npm ci
+      - run: npm run check
+
+      - name: тести модуля
+        shell: bash
+        run: |
+          shopt -s nullglob
+          tests=("${{ inputs.path }}"/test/*.test.ts "${{ inputs.path }}"/tests/*.test.ts)
+          if [ ${#tests[@]} -gt 0 ]; then npx tsx --test "${tests[@]}"; else echo "тестів немає"; fi

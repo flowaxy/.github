@@ -1,0 +1,19 @@
+# Шаблон CI модуля Flowaxy (Actions → New workflow → «Flowaxy: CI модуля»).
+# Викликає спільний workflow з flowaxy/.github: збирає робоче дерево (platform + модуль у своїй папці) і перевіряє.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [$default-branch]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: flowaxy/.github/.github/workflows/module-ci.yml@main
+    with:
+      path: platform/plugins/ІД-МОДУЛЯ   # папка модуля в робочому дереві (repos.json → path)
+    secrets: inherit
